@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Accident Detection Dashboard</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f2f2f2;
+    text-align:center;
+}
+
+.container{
+    width:400px;
+    margin:auto;
+    margin-top:50px;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0px 0px 10px gray;
+}
+
+h1{
+    color:#333;
+}
+
+.status{
+    color:green;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.location{
+    margin-top:20px;
+}
+
+button{
+    padding:10px 20px;
+    font-size:18px;
+    background:blue;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🚗 Accident Detection System</h1>
+
+<p class="status" id="status">
+No Vibration Detected
+</p>
+
+<div class="location">
+
+<h3>Dummy Location</h3>
+
+<p>
+Latitude :
+<span id="lat">13.0827</span>
+</p>
+
+<p>
+Longitude :
+<span id="lon">80.2707</span>
+</p>
+
+</div>
+
+<button onclick="openMap()">
+View Location
+</button>
+
+</div>
+
+<script>
+
+function openMap(){
+
+var lat=document.getElementById("lat").innerHTML;
+var lon=document.getElementById("lon").innerHTML;
+
+window.open(
+"https://www.google.com/maps?q="+lat+","+lon
+);
+
+}
+
+// Demo Alert Every 10 Seconds
+
+setInterval(function(){
+
+document.getElementById("status").innerHTML =
+"⚠ VIBRATION DETECTED";
+
+document.getElementById("status").style.color =
+"red";
+
+},10000);
+
+</script>
+
+</body>
+</html>
